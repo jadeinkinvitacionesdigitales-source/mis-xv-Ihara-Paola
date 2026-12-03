@@ -111,7 +111,11 @@
       $("actualizar").disabled = true;
       $("actualizar").textContent = "Cargando…";
       fetch(URL_DATOS + "?datos=" + encodeURIComponent(clave) + "&t=" + Date.now())
-        .then(function (r) { return r.json(); })
+        .then(function (r) { return r.text(); })
+        .then(function (t) {
+          try { return JSON.parse(t); }
+          catch (e) { throw new Error("codigo"); }
+        })
         .then(function (d) {
           if (!d.ok) {
             localStorage.removeItem(GUARDADA);
@@ -126,9 +130,12 @@
           pintar();
           $("act").textContent = "Actualizado: " + new Date().toLocaleTimeString("es-PA", { hour: "numeric", minute: "2-digit" });
         })
-        .catch(function () {
+        .catch(function (e) {
+          $("acceso").hidden = true;
           $("panel").hidden = false;
-          $("lista").innerHTML = '<p class="nota">No se pudo cargar la lista. Revisa tu internet y toca Actualizar.</p>';
+          $("lista").innerHTML = '<p class="nota">' + (e && e.message === "codigo"
+            ? "El código de Google Apps Script todavía no está actualizado. Pega el código nuevo y publica una nueva versión."
+            : "No se pudo cargar la lista. Revisa tu internet y toca Actualizar.") + "</p>";
         })
         .then(function () {
           $("actualizar").disabled = false;
