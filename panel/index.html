@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Confirmaciones · XV Ihara Paola</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600&family=Playfair+Display:wght@700&family=Yellowtail&display=swap">
+  <style>
+    :root{--papel:#f3e4cd;--azul:#1f5578;--teal:#0f8a8d;--rosa:#d92b6f;--rojo:#d9604c;--verde:#2e8b57;
+      --correo:repeating-linear-gradient(135deg,var(--rojo) 0 16px,transparent 16px 28px,#3f79b5 28px 44px,transparent 44px 56px)}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:"Josefin Sans",sans-serif;background:var(--papel) url(../assets/papel.webp) center/600px;color:#2b2b2b;min-height:100vh}
+    .franja{height:10px;background:var(--correo)}
+    header{text-align:center;padding:22px 16px 6px;position:relative}
+    header small{display:block;letter-spacing:.25em;text-transform:uppercase;font-size:12px;color:var(--teal);font-weight:600}
+    header h1{margin:2px 0 0;font:400 44px/1.1 "Yellowtail",cursive;color:var(--rosa)}
+    header .ave{position:absolute;width:74px;top:14px;right:8px;transform:scaleX(-1)}
+    main{max-width:760px;margin:0 auto;padding:10px 14px 40px}
+    .cifras{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 14px}
+    .cifra{background:#fffaf2;border-radius:14px;padding:14px 6px 10px;text-align:center;box-shadow:0 2px 6px rgba(60,40,20,.12)}
+    .cifra b{display:block;font:700 34px/1 "Playfair Display",serif}
+    .cifra span{font-size:13px;color:#6b5d4d}
+    .c-si b{color:var(--verde)}.c-no b{color:var(--rojo)}.c-tot b{color:var(--azul)}
+    .botones{display:flex;gap:8px;margin-bottom:12px}
+    .btn{flex:1;font:600 14px "Josefin Sans",sans-serif;padding:11px 10px 9px;border-radius:999px;border:2px solid var(--azul);background:#fffaf2;color:var(--azul);cursor:pointer}
+    .btn.prim{background:var(--azul);color:#fff}
+    .btn:disabled{opacity:.6}
+    .buscar{width:100%;padding:12px 14px 10px;border:1px solid #d7c3a5;border-radius:12px;font:15px "Josefin Sans",sans-serif;background:#fffaf2;margin-bottom:8px}
+    .filtros{display:flex;gap:8px;margin-bottom:12px}
+    .filtros button{flex:1;padding:9px 8px 7px;border:1px solid #d7c3a5;background:#fffaf2;border-radius:999px;font:600 14px "Josefin Sans",sans-serif;cursor:pointer;color:#5a4a3a}
+    .filtros button.on{background:#e9bc5c;border-color:#e9bc5c;color:#2b2b2b}
+    .lista{display:grid;gap:8px}
+    .item{background:#fffaf2;border-radius:12px;padding:12px 14px 10px;box-shadow:0 2px 6px rgba(60,40,20,.1);border-left:6px solid var(--rojo)}
+    .item.si{border-left-color:var(--verde)}
+    .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+    .top strong{font-size:17px;font-weight:600}
+    .top time{font-size:12px;color:#8a7a68;white-space:nowrap}
+    .asis{font-size:14px;margin-top:3px;color:var(--rojo)}
+    .si .asis{color:var(--verde)}
+    .item p{margin:6px 0 0;font-size:14px;color:#5a4a3a;white-space:pre-wrap;font-style:italic}
+    .nota{text-align:center;color:#6b5d4d;padding:24px 8px;font-size:15px}
+    .act{text-align:center;font-size:12px;color:#8a7a68;margin-top:14px}
+    /* Pantalla de clave */
+    .acceso{max-width:340px;margin:30px auto;background:#fffaf2;border-radius:16px;padding:22px 18px;text-align:center;box-shadow:0 2px 8px rgba(60,40,20,.15)}
+    .acceso p{margin:0 0 12px}
+    .acceso input{width:100%;padding:12px;border:1px solid #d7c3a5;border-radius:10px;font:16px "Josefin Sans",sans-serif;margin-bottom:10px;text-align:center}
+    .error{color:var(--rojo);font-size:14px;min-height:18px}
+    [hidden]{display:none!important}
+  </style>
+</head>
+<body>
+  <div class="franja"></div>
+  <header>
+    <img class="ave" src="../assets/guacamaya-azul.webp" alt="">
+    <small>Confirmaciones</small>
+    <h1>Ihara Paola</h1>
+  </header>
+
+  <main>
+    <form class="acceso" id="acceso" hidden>
+      <p>Escribe la clave del panel</p>
+      <input id="clave" type="password" autocomplete="current-password" required>
+      <button class="btn prim" style="width:100%">Entrar</button>
+      <div class="error" id="errorClave"></div>
+    </form>
+
+    <section id="panel" hidden>
+      <div class="cifras">
+        <div class="cifra c-si"><b id="nSi">0</b><span>Asistirán</span></div>
+        <div class="cifra c-no"><b id="nNo">0</b><span>No asistirán</span></div>
+        <div class="cifra c-tot"><b id="nTot">0</b><span>Respuestas</span></div>
+      </div>
+      <div class="botones">
+        <button class="btn prim" id="actualizar">Actualizar</button>
+        <button class="btn" id="excel">Descargar Excel</button>
+      </div>
+      <input class="buscar" id="buscar" type="search" placeholder="Buscar nombre…">
+      <div class="filtros">
+        <button data-f="todos" class="on">Todos</button>
+        <button data-f="si">Sí asistirán</button>
+        <button data-f="no">No asistirán</button>
+      </div>
+      <div class="lista" id="lista"></div>
+      <div class="act" id="act"></div>
+    </section>
+  </main>
+
+  <script src="../config.js?v=5"></script>
+  <script>
+  (function () {
+    var URL_DATOS = window.CONFIG.urlRespuestas;
+    var GUARDADA = "panel-ihara-clave";
+    var filas = [], filtro = "todos";
+    var $ = function (id) { return document.getElementById(id); };
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    }
+    function esSi(a) { return /^s[ií]/i.test(String(a).trim()); }
+
+    // La clave viene en el link después de # (no viaja a ningún servidor) o se escribe una vez
+    var clave = decodeURIComponent(location.hash.slice(1)) || localStorage.getItem(GUARDADA) || "";
+
+    function cargar() {
+      if (!clave) { pedirClave(); return; }
+      $("actualizar").disabled = true;
+      $("actualizar").textContent = "Cargando…";
+      fetch(URL_DATOS + "?datos=" + encodeURIComponent(clave) + "&t=" + Date.now())
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (!d.ok) {
+            localStorage.removeItem(GUARDADA);
+            clave = "";
+            pedirClave("Clave incorrecta.");
+            return;
+          }
+          localStorage.setItem(GUARDADA, clave);
+          filas = d.filas || [];
+          $("acceso").hidden = true;
+          $("panel").hidden = false;
+          pintar();
+          $("act").textContent = "Actualizado: " + new Date().toLocaleTimeString("es-PA", { hour: "numeric", minute: "2-digit" });
+        })
+        .catch(function () {
+          $("panel").hidden = false;
+          $("lista").innerHTML = '<p class="nota">No se pudo cargar la lista. Revisa tu internet y toca Actualizar.</p>';
+        })
+        .then(function () {
+          $("actualizar").disabled = false;
+          $("actualizar").textContent = "Actualizar";
+        });
+    }
+
+    function pedirClave(error) {
+      $("panel").hidden = true;
+      $("acceso").hidden = false;
+      $("errorClave").textContent = error || "";
+      $("clave").focus();
+    }
+
+    function pintar() {
+      var si = filas.filter(function (f) { return esSi(f.asistencia); }).length;
+      $("nSi").textContent = si;
+      $("nNo").textContent = filas.length - si;
+      $("nTot").textContent = filas.length;
+      var q = $("buscar").value.trim().toLowerCase();
+      var vista = filas.filter(function (f) {
+        var okF = filtro === "todos" || (filtro === "si") === esSi(f.asistencia);
+        return okF && f.nombre.toLowerCase().indexOf(q) > -1;
+      });
+      $("lista").innerHTML = vista.length ? vista.map(function (f) {
+        var msj = f.mensaje && f.mensaje !== "Sin mensaje" ? "<p>“" + esc(f.mensaje) + "”</p>" : "";
+        return '<div class="item' + (esSi(f.asistencia) ? " si" : "") + '">' +
+          '<div class="top"><strong>' + esc(f.nombre) + "</strong><time>" + esc(f.fecha) + "</time></div>" +
+          '<div class="asis">' + esc(f.asistencia) + "</div>" + msj + "</div>";
+      }).join("") : '<p class="nota">' + (filas.length ? "No hay resultados." : "Todavía no hay confirmaciones.") + "</p>";
+    }
+
+    // Excel: archivo CSV que Excel abre directo, con acentos correctos
+    function descargarExcel() {
+      var celda = function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; };
+      var lineas = [["Fecha", "Nombre", "Asistencia", "Mensaje"].map(celda).join(",")];
+      filas.slice().reverse().forEach(function (f) {
+        lineas.push([f.fecha, f.nombre, f.asistencia, f.mensaje].map(celda).join(","));
+      });
+      var blob = new Blob(["﻿" + lineas.join("\r\n")], { type: "text/csv;charset=utf-8" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "confirmaciones-xv-ihara-paola.csv";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    }
+
+    $("acceso").addEventListener("submit", function (e) {
+      e.preventDefault();
+      clave = $("clave").value.trim();
+      cargar();
+    });
+    $("actualizar").addEventListener("click", cargar);
+    $("excel").addEventListener("click", descargarExcel);
+    $("buscar").addEventListener("input", pintar);
+    document.querySelectorAll(".filtros button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        document.querySelectorAll(".filtros button").forEach(function (x) { x.classList.remove("on"); });
+        b.classList.add("on");
+        filtro = b.dataset.f;
+        pintar();
+      });
+    });
+    // Quita la clave de la barra de direcciones para que no quede a la vista
+    if (location.hash) history.replaceState(null, "", location.pathname);
+
+    cargar();
+  })();
+  </script>
+</body>
+</html>
