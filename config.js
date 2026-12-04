@@ -63,7 +63,7 @@ window.CONFIG = {
   tituloConfirmar: "Confirmación de asistencia",
   textoConfirmar: "Será un honor contar con tu presencia. Por favor, confirma tu asistencia completando los siguientes datos.",
   // Hoja de Google que recibe las respuestas (la misma que usa el formulario de Wix)
-  urlRespuestas: "https://script.google.com/macros/s/AKfycbw1htYTfkSHy7pbl2y5LFwGVMfx2L9wVsSoVDbwfqy5UHV7ON4tow6uKIDt_dB1Vv_t/exec",
+  urlRespuestas: "https://script.google.com/macros/s/AKfycbzozU8mvZ6CgA0pnh85TJFgUR2HrGWs-s9aHAv7GbjZ8-7wkbecPhj5TWlO-LObgj-v/exec",
   textoCampoNombre: "Nombre completo",
   textoPregunta: "¿Confirmas tu asistencia?",
   opcionSi: "Sí, asistiré",
